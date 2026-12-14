@@ -2,7 +2,6 @@
 import axios from "axios";
 
 const API_URL = `${import.meta.env.VITE_API_URL}/customers`;
-console.log("Customer Service API URL:", API_URL);
 
 // Get all customers
 export const getAllCustomers = async () => {
@@ -10,7 +9,7 @@ export const getAllCustomers = async () => {
     return response.data;
 };
 
-// Find or create customer
+// Find existing customer or create a new one
 export const findOrCreateCustomer = async (customerData) => {
     const response = await axios.post(
         `${API_URL}/find-or-create`,
