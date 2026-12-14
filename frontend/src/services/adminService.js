@@ -3,11 +3,13 @@ import axios from "axios";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
+// Get all bookings
 export const getAllBookings = async () => {
     const response = await axios.get(`${API_URL}/bookings`);
     return response.data;
 };
 
+// Update booking status
 export const updateBookingStatus = async (id, status) => {
     const response = await axios.put(
         `${API_URL}/bookings/${id}/status`,
@@ -16,10 +18,10 @@ export const updateBookingStatus = async (id, status) => {
             params: { status }
         }
     );
-
     return response.data;
 };
 
+// Update payment status
 export const updatePaymentStatus = async (
     id,
     paymentStatus,
@@ -35,7 +37,6 @@ export const updatePaymentStatus = async (
             }
         }
     );
-
     return response.data;
 };
 
