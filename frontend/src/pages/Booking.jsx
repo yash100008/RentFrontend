@@ -1,7 +1,10 @@
+
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import { getCarById } from "../services/carService";
+
+const API_URL = import.meta.env.VITE_API_URL;
 
 function Booking() {
   const { id } = useParams();
@@ -45,8 +48,8 @@ function Booking() {
           Math.ceil(
             (Date.parse(`${returnDate}T00:00:00`) -
               Date.parse(`${pickupDate}T00:00:00`)) /
-              (1000 * 60 * 60 * 24),
-          ),
+              (1000 * 60 * 60 * 24)
+          )
         )
       : 0;
 
@@ -79,21 +82,21 @@ function Booking() {
     try {
       // Step 1: Save customer details
       const customerResponse = await axios.post(
-        "http://localhost:8080/api/customers/find-or-create",
-        customer,
+        `${API_URL}/customers/find-or-create`,
+        customer
       );
 
       const customerId = customerResponse.data.id;
 
       // Step 2: Create booking
       const bookingResponse = await axios.post(
-        "http://localhost:8080/api/bookings",
+        `${API_URL}/bookings`,
         {
           customerId: customerId,
           carId: car.id,
           pickupDate: pickupDate,
           returnDate: returnDate,
-        },
+        }
       );
 
       navigate("/booking-success", {
@@ -102,7 +105,7 @@ function Booking() {
         },
       });
     } catch (error) {
-      console.error(error);
+      console.error("Booking error:", error);
 
       const errorMessage =
         error.response?.data?.message || "Booking failed. Please try again.";
@@ -174,7 +177,6 @@ function Booking() {
           <form onSubmit={handleBooking} className="space-y-5">
             <div>
               <label className="block text-gray-300 mb-2">Full Name</label>
-
               <input
                 type="text"
                 name="name"
@@ -188,7 +190,6 @@ function Booking() {
 
             <div>
               <label className="block text-gray-300 mb-2">Email Address</label>
-
               <input
                 type="email"
                 name="email"
@@ -202,7 +203,6 @@ function Booking() {
 
             <div>
               <label className="block text-gray-300 mb-2">Phone Number</label>
-
               <input
                 type="tel"
                 name="phone"
@@ -219,7 +219,6 @@ function Booking() {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-gray-300 mb-2">Pickup Date</label>
-
                 <input
                   type="date"
                   min={today}
@@ -235,7 +234,6 @@ function Booking() {
 
               <div>
                 <label className="block text-gray-300 mb-2">Return Date</label>
-
                 <input
                   type="date"
                   min={pickupDate || today}
@@ -263,7 +261,6 @@ function Booking() {
 
               <div className="border-t border-white/10 pt-3 flex justify-between items-center">
                 <span className="font-semibold">Total Amount</span>
-
                 <span className="text-2xl font-bold text-[#4169e1]">
                   ₹{totalAmount}
                 </span>
